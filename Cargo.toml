@@ -1,16 +1,23 @@
 [package]
-name = "ebtc"
-description = "A simple Charms app"
+name = "zkltc"
+description = "zkLTC: Litecoin locked 1:1 in Charms Scrolls outputs"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
+repository = "https://github.com/CharmsDev/zkltc"
 
 [dependencies]
-anyhow = { version = "1" }
-charms-client = { version = "11.0.1" }
-charms-sdk = { version = "11.0.1" }
-hex-literal = { version = "1.1.0" }
-serde = { version = "1.0", features = ["derive"] }
+anyhow = "1"
+charms-sdk = { git = "https://github.com/CharmsDev/charms", rev = "344654d8b6a385432dcb1658a3863a55f2abd81f" }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+bitcoin = "0.32"
+charms-client = { git = "https://github.com/CharmsDev/charms", rev = "344654d8b6a385432dcb1658a3863a55f2abd81f", default-features = false, features = ["validate", "test-support"] }
+hex = "0.4"
+rand_chacha = "0.3"
+serde_yaml = "0.9"
+sha2 = "0.10"
 
 [profile.release]
 lto = "fat"
@@ -18,9 +25,6 @@ codegen-units = 1
 strip = "symbols"
 panic = "abort"
 overflow-checks = true
+trim-paths = "all"
 
-[dev-dependencies]
-bitcoin = "0.32.8"
-
-# Empty `[workspace]` section to make this a "top-level" project
 [workspace]

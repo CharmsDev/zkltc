@@ -1,1 +1,1 @@
-charms_sdk::main!(ebtc::app_contract);
+charms_sdk::main!(zkltc::app_contract);

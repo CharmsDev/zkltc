@@ -1,0 +1,14 @@
+version: 16
+tx:
+  ins:
+    - ${funding_utxo}
+    - ${scroll_utxo}
+    - ${zkltc_utxo}
+  outs:
+    - {}
+  coins:
+    - amount: ${amount}
+      dest: ${ltc_dest}
+app_public_inputs:
+  s/${app_id}/${app_vk}: ~
+  t/${app_id}/${app_vk}: ~

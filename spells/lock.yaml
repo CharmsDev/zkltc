@@ -1,0 +1,17 @@
+version: 16
+tx:
+  ins:
+    - ${funding_utxo}
+  outs:
+    - 1: ${amount}
+    - 0: ~
+  coins:
+    - amount: ${zkltc_litoshis}
+      dest: ${zkltc_dest}
+    - amount: ${amount}
+      dest: ""
+  scrolls:
+    - 1
+app_public_inputs:
+  s/${app_id}/${app_vk}: ~
+  t/${app_id}/${app_vk}: ~
